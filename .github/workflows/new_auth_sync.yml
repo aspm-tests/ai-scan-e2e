@@ -1,4 +1,4 @@
-name: ASPM App Auth
+name: ASPM App Auth (Sync)
 
 on:
   workflow_dispatch:
