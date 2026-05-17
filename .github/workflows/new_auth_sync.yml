@@ -1,0 +1,41 @@
+name: ASPM App Auth
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  security-events: write
+  id-token: write
+
+jobs:
+  scan-image:
+    runs-on: ubuntu-latest
+
+    env:
+      DEFENDER_ASPM_DOGFOOD_TENANT_OVERRIDE: 0
+      DEFENDER_ASPM_TENANT_ID: ${{ secrets.DEFENDER_ASPM_TENANT_ID }}
+      # AZURE_TENANT_ID: ${{ secrets.DEFENDER_ASPM_TENANT_ID }}
+      DEFENDER_ASPM_CLIENT_ID: ${{ secrets.DEFENDER_ASPM_CLIENT_ID }}
+      DEFENDER_ASPM_CLIENT_SECRET: ${{ secrets.DEFENDER_ASPM_CLIENT_SECRET }}
+      GITHUB_REPOSITORY_OWNER_ID: ${{ github.repository_owner_id }}
+      GITHUB_REPOSITORY_ID: ${{ github.repository_id }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download Defender CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          curl -fL -o defender "https://cli.dfd.security.stage.azure-test.net/public/v2/latest/Defender_linux-x64"
+          chmod +x defender
+
+      - name: Run Sync AI scan
+        id: sync_ai_scan
+        shell: bash
+        run: |
+          ./defender scan fs . --include ai-vuln --exclude code,secrets,artifacts,iac
