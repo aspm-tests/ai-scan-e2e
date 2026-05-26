@@ -41,7 +41,7 @@ jobs:
           set -euo pipefail
 
           set +e
-          submit_output="$(./defender scan ai-scan submit . --force 2>&1)"
+          submit_output="$(./defender scan ai-scan submit . --force --log-level debug 2>&1)"
           submit_exit_code=$?
           set -e
 
@@ -75,7 +75,7 @@ jobs:
             exit 1
           fi
 
-          ./defender scan ai-scan wait "$job_id" -o results.sarif
+          ./defender scan ai-scan wait "$job_id" -o results.sarif --log-level debug
       - name: Upload SARIF file
         uses: github/codeql-action/upload-sarif@v4
         with:
