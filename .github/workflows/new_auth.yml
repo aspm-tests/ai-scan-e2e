@@ -19,6 +19,7 @@ jobs:
       # AZURE_TENANT_ID: ${{ secrets.DEFENDER_ASPM_TENANT_ID }}
       DEFENDER_ASPM_CLIENT_ID: ${{ secrets.DEFENDER_ASPM_CLIENT_ID }}
       DEFENDER_ASPM_CLIENT_SECRET: ${{ secrets.DEFENDER_ASPM_CLIENT_SECRET }}
+      DEFENDER_AISCAN_BACKEND: "scanner-service"
       # GITHUB_REPOSITORY_OWNER_ID: ${{ github.repository_owner_id }}
       # GITHUB_REPOSITORY_ID: ${{ github.repository_id }}
 
