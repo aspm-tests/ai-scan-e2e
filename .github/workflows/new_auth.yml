@@ -31,7 +31,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          curl -fL -o defender "https://cli.dfd.security.stage.azure-test.net/public/v2/latest/Defender_linux-x64"
+          curl -fL -o defender "https://cli.dfd.security.azure.com/public/v2/latest/Defender_linux-x64"
           chmod +x defender
 
       - name: Submit AI scan
