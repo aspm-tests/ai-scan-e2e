@@ -77,11 +77,11 @@ jobs:
           fi
 
           ./defender scan ai-scan wait "$job_id" -o results.sarif --log-level debug
-      - name: Upload SARIF file
-        uses: github/codeql-action/upload-sarif@v4
+      - name: Upload SARIF as workflow artifact
+        uses: actions/upload-artifact@v4
+        if: always()
         with:
-          # Path to SARIF file relative to the root of the repository
-          sarif_file: results.sarif
-          # Optional category for the results
-          # Used to differentiate multiple results for one commit
-          category: mdash
+          name: mdash-results-sarif
+          path: results.sarif
+          if-no-files-found: error
+          retention-days: 7
